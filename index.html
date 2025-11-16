@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!-- NOMBRE DE LA COMPAÑÍA: 8 BIT BLOOD - MANTENER SIEMPRE ESTE NOMBRE -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 BIT BLOOD - Cargando...</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Función para iniciar la carga
+        function startLoading() {
+            // Ocultar el botón de inicio
+            const startButton = document.querySelector('.start-button');
+            startButton.style.display = 'none';
+            
+            // Mostrar la barra de carga
+            const loadingContainer = document.querySelector('.loading-container');
+            loadingContainer.style.display = 'block';
+            
+            // Iniciar la animación de la barra de carga
+            const progressBar = document.querySelector('.loading-progress');
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 2;
+                progressBar.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    // Redirigir cuando la barra esté completa
+                    setTimeout(() => {
+                        window.location.href = 'promotional.html';
+                    }, 500);
+                }
+            }, 100);
+        }
+
+        // Efecto de parpadeo aleatorio en los píxeles
+        document.addEventListener('DOMContentLoaded', function() {
+            const pixels = document.querySelectorAll('.blood-pixel');
+            setInterval(() => {
+                const randomPixel = pixels[Math.floor(Math.random() * pixels.length)];
+                randomPixel.style.animation = 'none';
+                randomPixel.offsetHeight; // Trigger reflow
+                randomPixel.style.animation = 'glitch 0.3s';
+                setTimeout(() => {
+                    randomPixel.style.animation = 'float 2s infinite ease-in-out';
+                }, 300);
+            }, 500);
+        });
+    </script>
+</head>
+<body>
+    <div class="scanline-overlay"></div>
+    <div class="vignette"></div>
+    
+    <div class="pixel-border">
+        <div class="pixel-corners">
+            <div class="pixel-corner top-left"></div>
+            <div class="pixel-corner top-right"></div>
+            <div class="pixel-corner bottom-left"></div>
+            <div class="pixel-corner bottom-right"></div>
+        </div>
+        
+        <div class="pixel-pattern"></div>
+        
+        <div class="container">
+            <div class="title-container">
+                <div class="pixel-title">8 BIT BLOOD</div>
+                <div class="title-underline"></div>
+                <div class="pixel-subtitle">GAME STUDIO</div>
+                
+                <!-- Botón de inicio -->
+                <div class="button-container">
+                    <button class="start-button" onclick="startLoading()">
+                        <span class="button-text">INICIAR</span>
+                        <span class="button-pixel top-left"></span>
+                        <span class="button-pixel top-right"></span>
+                        <span class="button-pixel bottom-left"></span>
+                        <span class="button-pixel bottom-right"></span>
+                    </button>
+                </div>
+                
+                <!-- Contenedor de carga (inicialmente oculto) -->
+                <div class="loading-container" style="display: none;">
+                    <div class="loading-text">CARGANDO...</div>
+                    <div class="loading-bar">
+                        <div class="loading-progress">
+                            <div class="loading-glow"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="title-decoration left"></div>
+                <div class="title-decoration right"></div>
+                
+                <!-- Paisaje de ciudad destruida -->
+                <div class="destroyed-city">
+                    <div class="building b1"></div>
+                    <div class="building b2"></div>
+                    <div class="building b3"></div>
+                    <div class="building b4"></div>
+                    <div class="building b5"></div>
+                    <div class="debris d1"></div>
+                    <div class="debris d2"></div>
+                    <div class="debris d3"></div>
+                    <div class="smoke s1"></div>
+                    <div class="smoke s2"></div>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <div class="pixel-drip-container">
+                    <div class="pixel-drip"></div>
+                    <div class="drip-effect"></div>
+                    <div class="drip-drops">
+                        <div class="drop"></div>
+                        <div class="drop"></div>
+                        <div class="drop"></div>
+                    </div>
+                </div>
+                
+                <div class="pixel-grid-container">
+                    <div class="pixel-grid">
+                        <div class="pixel blood-pixel"></div>
+                        <div class="pixel blood-pixel"></div>
+                        <div class="pixel blood-pixel"></div>
+                        <div class="pixel blood-pixel"></div>
+                        <div class="pixel blood-pixel"></div>
+                        <div class="pixel blood-pixel"></div>
+                        <div class="pixel blood-pixel"></div>
+                        <div class="pixel blood-pixel"></div>
+                        <div class="pixel blood-pixel"></div>
+                        <div class="pixel blood-pixel"></div>
+                    </div>
+                    <div class="pixel-grid-border"></div>
+                </div>
+                
+            </div>
+            
+            <div class="pixel-decoration top">
+                <div class="decoration-pixel"></div>
+                <div class="decoration-line"></div>
+                <div class="decoration-pixel"></div>
+            </div>
+            
+            <div class="pixel-decoration bottom">
+                <div class="decoration-line left"></div>
+                <div class="decoration-pixel"></div>
+                <div class="decoration-line right"></div>
+            </div>
+            
+            <div class="corner-decoration top-left">
+                <div class="corner-line"></div>
+                <div class="corner-pixel"></div>
+            </div>
+            
+            <div class="corner-decoration top-right">
+                <div class="corner-line"></div>
+                <div class="corner-pixel"></div>
+            </div>
+            
+            <div class="corner-decoration bottom-left">
+                <div class="corner-pixel"></div>
+                <div class="corner-line"></div>
+            </div>
+            
+            <div class="corner-decoration bottom-right">
+                <div class="corner-pixel"></div>
+                <div class="corner-line"></div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="pixel-particles">
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    </div>
+    
+    <div class="screen-flicker"></div>
+    
+    <script>
+            // Efecto de parpadeo aleatorio en la pantalla
+            document.addEventListener('DOMContentLoaded', function() {
+                const flicker = () => {
+                    const flicker = document.querySelector('.screen-flicker');
+                    flicker.style.opacity = Math.random() * 0.1;
+                    setTimeout(flicker, Math.random() * 3000);
+                };
+                flicker();
+            });
+    </script>
+</body>
+</html>
